@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>鐫＄湢璐ㄩ噺鍋ュ悍娴嬭瘎 - 鍚曞媷鍐涖€愬钩瀹夐噾铻嶇鎶€闆嗗洟銆?/title>
+<title>睡眠质量健康测评 - 吕勇军【平安金融科技集团】</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: linear-gradient(135deg, #0c1426 0%, #1a2744 50%, #0f1f3d 100%); color: #e8edf5; min-height: 100vh; }
@@ -17,7 +17,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 
 .container { max-width: 420px; margin: 0 auto; padding: 20px 16px 100px; }
 
-/* 棣栭〉 */
+/* 首页 */
 .hero { text-align: center; padding: 30px 0; }
 .hero-icon { font-size: 64px; margin-bottom: 16px; }
 .hero h2 { font-size: 22px; color: #7ec8e3; margin-bottom: 12px; }
@@ -25,26 +25,26 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 .start-btn { display: block; width: 100%; padding: 16px; background: linear-gradient(135deg, #3d7ab8, #5a9fd4); color: #fff; border: none; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; }
 .start-btn:active { opacity: 0.8; }
 
-/* 闂椤?*/
+/* 问题页 */
 .question-card { background: rgba(30,58,95,0.6); border-radius: 16px; padding: 24px 20px; margin-bottom: 20px; border: 1px solid rgba(126,200,227,0.2); }
 .question-num { font-size: 12px; color: #5a9fd4; margin-bottom: 8px; }
 .question-text { font-size: 17px; font-weight: 600; line-height: 1.6; margin-bottom: 20px; }
 
-/* 閫夐」 */
+/* 选项 */
 .option { display: flex; align-items: flex-start; padding: 14px 16px; margin-bottom: 10px; background: rgba(126,200,227,0.08); border-radius: 10px; border: 1px solid rgba(126,200,227,0.15); cursor: pointer; transition: all 0.2s; }
 .option:active { background: rgba(126,200,227,0.2); }
 .option.selected { background: rgba(61,122,184,0.3); border-color: #5a9fd4; }
 .option input { display: none; }
 .option-label { font-size: 14px; line-height: 1.6; color: #c8dce8; flex: 1; }
 
-/* 瀵艰埅 */
+/* 导航 */
 .nav { display: flex; gap: 12px; margin-top: 20px; }
 .nav-btn { flex: 1; padding: 14px; border-radius: 10px; border: none; font-size: 15px; cursor: pointer; }
 .btn-prev { background: rgba(126,200,227,0.1); color: #7ec8e3; }
 .btn-next { background: linear-gradient(135deg, #3d7ab8, #5a9fd4); color: #fff; }
 .btn-next:disabled { opacity: 0.4; cursor: not-allowed; }
 
-/* 缁撴灉椤?*/
+/* 结果页 */
 .result-header { text-align: center; padding: 30px 0 20px; }
 .result-score { font-size: 72px; font-weight: 800; background: linear-gradient(135deg, #7ec8e3, #3d7ab8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .result-grade { font-size: 20px; margin-top: 8px; font-weight: 600; }
@@ -75,8 +75,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 <body>
 
 <div class="header">
-  <h1>馃寵 鐫＄湢璐ㄩ噺鍋ュ悍娴嬭瘎</h1>
-  <p>绉戝璇勪及鎮ㄧ殑鐫＄湢璐ㄩ噺锛屾彁渚涗釜鎬у寲鏀瑰杽寤鸿</p>
+  <h1>🌙 睡眠质量健康测评</h1>
+  <p>科学评估您的睡眠质量，提供个性化改善建议</p>
 </div>
 <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 <div class="container" id="app"></div>
@@ -84,96 +84,96 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 <script>
 const questions = [
   {
-    q: "杩戜竴涓湀鍐咃紝鎮ㄩ€氬父鍑犵偣涓婂簥鐫¤锛?,
+    q: "近一个月内，您通常几点上床睡觉？",
     opts: [
-      { text: "22:00 涔嬪墠", score: 5 },
+      { text: "22:00 之前", score: 5 },
       { text: "22:00 - 23:00", score: 4 },
       { text: "23:00 - 00:00", score: 2 },
-      { text: "00:00 涔嬪悗", score: 0 }
+      { text: "00:00 之后", score: 0 }
     ]
   },
   {
-    q: "鎮ㄤ笂搴婂悗閫氬父闇€瑕佸闀挎椂闂存墠鑳藉叆鐫★紵",
+    q: "您上床后通常需要多长时间才能入睡？",
     opts: [
-      { text: "15 鍒嗛挓浠ュ唴", score: 5 },
-      { text: "15 - 30 鍒嗛挓", score: 3 },
-      { text: "30 - 60 鍒嗛挓", score: 1 },
-      { text: "60 鍒嗛挓浠ヤ笂", score: 0 }
+      { text: "15 分钟以内", score: 5 },
+      { text: "15 - 30 分钟", score: 3 },
+      { text: "30 - 60 分钟", score: 1 },
+      { text: "60 分钟以上", score: 0 }
     ]
   },
   {
-    q: "澶滈棿鏄惁浼氶绻侀啋鏉ワ紵",
+    q: "夜间是否会频繁醒来？",
     opts: [
-      { text: "鍩烘湰涓嶄細锛屼竴瑙夊埌澶╀寒", score: 5 },
-      { text: "鍋跺皵閱掓潵 1 娆?, score: 3 },
-      { text: "姣忔櫄閱掓潵 2-3 娆?, score: 1 },
-      { text: "棰戠箒閱掓潵锛屽緢闅惧啀鍏ョ潯", score: 0 }
+      { text: "基本不会，一觉到天亮", score: 5 },
+      { text: "偶尔醒来 1 次", score: 3 },
+      { text: "每晚醒来 2-3 次", score: 1 },
+      { text: "频繁醒来，很难再入睡", score: 0 }
     ]
   },
   {
-    q: "鏃╂櫒閱掓潵鍚庯紝鎮ㄧ殑鐘舵€侀€氬父鏄紵",
+    q: "早晨醒来后，您的状态通常是？",
     opts: [
-      { text: "绮剧楗辨弧锛岀簿鍔涘厖娌?, score: 5 },
-      { text: "杩樼畻娓呴啋锛岄渶瑕佷竴鐐规椂闂存仮澶?, score: 3 },
-      { text: "姣旇緝鐤叉儷锛屾兂缁х画鐫?, score: 1 },
-      { text: "闈炲父鐤叉儷锛屾暣澶╅兘鎻愪笉璧风簿绁?, score: 0 }
+      { text: "精神饱满，精力充沛", score: 5 },
+      { text: "还算清醒，需要一点时间恢复", score: 3 },
+      { text: "比较疲惫，想继续睡", score: 1 },
+      { text: "非常疲惫，整天都提不起精神", score: 0 }
     ]
   },
   {
-    q: "鎮ㄥ钩鍧囨瘡鏅氬疄闄呯潯鐪犳椂闂村ぇ绾︽槸澶氬皯锛?,
+    q: "您平均每晚实际睡眠时间大约是多少？",
     opts: [
-      { text: "7 灏忔椂浠ヤ笂", score: 5 },
-      { text: "6 - 7 灏忔椂", score: 3 },
-      { text: "5 - 6 灏忔椂", score: 1 },
-      { text: "涓嶈冻 5 灏忔椂", score: 0 }
+      { text: "7 小时以上", score: 5 },
+      { text: "6 - 7 小时", score: 3 },
+      { text: "5 - 6 小时", score: 1 },
+      { text: "不足 5 小时", score: 0 }
     ]
   },
   {
-    q: "鐧藉ぉ鏄惁缁忓父鎰熷埌鍥板€︽垨鎵撶瀸鐫★紵",
+    q: "白天是否经常感到困倦或打瞌睡？",
     opts: [
-      { text: "浠庝笉锛岀櫧澶╃簿绁炵姸鎬佸緢濂?, score: 5 },
-      { text: "鍋跺皵锛屼絾涓嶅奖鍝嶅伐浣?, score: 3 },
-      { text: "缁忓父锛屽奖鍝嶅伐浣滄晥鐜?, score: 1 },
-      { text: "鍑犱箮鍏ㄥぉ閮藉洶锛屼弗閲嶅奖鍝嶇敓娲?, score: 0 }
+      { text: "从不，白天精神状态很好", score: 5 },
+      { text: "偶尔，但不影响工作", score: 3 },
+      { text: "经常，影响工作效率", score: 1 },
+      { text: "几乎全天都困，严重影响生活", score: 0 }
     ]
   },
   {
-    q: "鍏ョ潯鍥伴毦鐨勪富瑕佸師鍥犳槸浠€涔堬紵锛堝彲澶氶€夛級",
+    q: "入睡困难的主要原因是什么？（可多选）",
     multi: true,
     opts: [
-      { text: "鎬濊檻杩囧锛岃剳瀛愬仠涓嶄笅鏉?, score: 0, tag: "鐒﹁檻鍨? },
-      { text: "鍛ㄥ洿鐜鍚甸椆鎴栧厜绾垮お浜?, score: 0, tag: "鐜鍨? },
-      { text: "韬綋涓嶉€傦紙鐤肩棝銆佸懠鍚镐笉鐣呯瓑锛?, score: 0, tag: "韬綋鍨? },
-      { text: "鐫″墠鐜╂墜鏈?鍒疯棰?, score: 0, tag: "涔犳儻鍨? },
-      { text: "娌℃湁鏄庢樉鍘熷洜锛屽氨鏄潯涓嶇潃", score: 0, tag: "涓嶆槑鍨? },
-      { text: "鐫＄湢寰堝ソ锛屾病鏈夊叆鐫″洶闅?, score: 5, tag: "鍋ュ悍鍨? }
+      { text: "思虑过多，脑子停不下来", score: 0, tag: "焦虑型" },
+      { text: "周围环境吵闹或光线太亮", score: 0, tag: "环境型" },
+      { text: "身体不适（疼痛、呼吸不畅等）", score: 0, tag: "身体型" },
+      { text: "睡前玩手机/刷视频", score: 0, tag: "习惯型" },
+      { text: "没有明显原因，就是睡不着", score: 0, tag: "不明型" },
+      { text: "睡眠很好，没有入睡困难", score: 5, tag: "健康型" }
     ]
   },
   {
-    q: "鎮ㄦ槸鍚︽湁鍗堢潯鐨勪範鎯紵鍗堢潯鍚庢劅瑙夊浣曪紵",
+    q: "您是否有午睡的习惯？午睡后感觉如何？",
     opts: [
-      { text: "鏈夊崍鐫★紝閱掓潵绮剧寰堝ソ", score: 4 },
-      { text: "鏈夊崍鐫★紝浣嗛啋鏉ユ洿鍥?, score: 2 },
-      { text: "涓嶅崍鐫★紝涓嶅奖鍝嶄笅鍗堢姸鎬?, score: 3 },
-      { text: "涓嶅崍鐫★紝涓嬪崍寰堝洶浣嗗己鎾?, score: 1 }
+      { text: "有午睡，醒来精神很好", score: 4 },
+      { text: "有午睡，但醒来更困", score: 2 },
+      { text: "不午睡，不影响下午状态", score: 3 },
+      { text: "不午睡，下午很困但强撑", score: 1 }
     ]
   },
   {
-    q: "鎮ㄦ槸鍚︿娇鐢ㄨ嵂鐗╂垨閰掔簿甯姪鍏ョ潯锛?,
+    q: "您是否使用药物或酒精帮助入睡？",
     opts: [
-      { text: "浠庝笉", score: 5 },
-      { text: "鍋跺皵鍠濋厭鍔╃湢", score: 2 },
-      { text: "鍋跺皵鏈嶇敤瀹夌湢鑽?, score: 1 },
-      { text: "缁忓父渚濊禆鑽墿/閰掔簿鍏ョ潯", score: 0 }
+      { text: "从不", score: 5 },
+      { text: "偶尔喝酒助眠", score: 2 },
+      { text: "偶尔服用安眠药", score: 1 },
+      { text: "经常依赖药物/酒精入睡", score: 0 }
     ]
   },
   {
-    q: "鎮ㄧ殑鐫＄湢璐ㄩ噺瀵规儏缁殑褰卞搷绋嬪害锛?,
+    q: "您的睡眠质量对情绪的影响程度？",
     opts: [
-      { text: "鐫＄湢濂斤紝鎯呯华涔熷ソ", score: 5 },
-      { text: "鍋跺皵鍥犵潯鐪犱笉瓒宠€岀儲韬?, score: 3 },
-      { text: "缁忓父鍥犵潯涓嶅ソ鑰岀劍铏?鎶戦儊", score: 1 },
-      { text: "闀挎湡鐫＄湢宸紝鎯呯华涓ラ噸鍙楀奖鍝?, score: 0 }
+      { text: "睡眠好，情绪也好", score: 5 },
+      { text: "偶尔因睡眠不足而烦躁", score: 3 },
+      { text: "经常因睡不好而焦虑/抑郁", score: 1 },
+      { text: "长期睡眠差，情绪严重受影响", score: 0 }
     ]
   }
 ];
@@ -190,12 +190,13 @@ function render() {
   if (currentQ === 0) {
     app.innerHTML = `
       <div class="hero">
-        <div class="hero-icon">馃寵</div>
-        <h2>鐫＄湢璐ㄩ噺鍋ュ悍娴嬭瘎</h2>
-        <p>10 閬撶瀛︾潯鐪犻棶棰?br>绮惧噯璇勪及鎮ㄧ殑鐫＄湢璐ㄩ噺<br>鑾峰彇涓€у寲鏀瑰杽鏂规</p>
+        <div class="hero-icon">🌙</div>
+        <h2>睡眠质量健康测评</h2>
+        <p>10 道科学睡眠问题<br>精准评估您的睡眠质量<br>获取个性化改善方案</p>
         <div style="margin:20px 0;font-size:13px;color:#7ec8e3;">
-          鈴?绾?2 鍒嗛挓 &nbsp;|&nbsp; 馃搳 绉戝璇勫垎 &nbsp;|&nbsp; 馃挕 涓€у缓璁?        </div>
-        <button class="start-btn" onclick="start()">寮€濮嬫祴璇?/button>
+          ⏱ 约 2 分钟 &nbsp;|&nbsp; 📊 科学评分 &nbsp;|&nbsp; 💡 个性建议
+        </div>
+        <button class="start-btn" onclick="start()">开始测评</button>
       </div>`;
     return;
   }
@@ -228,13 +229,13 @@ function render() {
 
   app.innerHTML = `
     <div class="question-card">
-      <div class="question-num">绗?${currentQ} / ${questions.length} 棰?{isMulti ? '锛堝閫夛級' : ''}</div>
+      <div class="question-num">第 ${currentQ} / ${questions.length} 题${isMulti ? '（多选）' : ''}</div>
       <div class="question-text">${q.q}</div>
       ${optionsHtml}
     </div>
     <div class="nav">
-      ${navPrev ? `<button class="nav-btn btn-prev" onclick="prevQ()">涓婁竴棰?/button>` : '<div></div>'}
-      <button class="nav-btn btn-next" onclick="nextQ()" ${navNext ? '' : 'disabled'}>${currentQ === questions.length ? '鏌ョ湅缁撴灉' : '涓嬩竴棰?}</button>
+      ${navPrev ? `<button class="nav-btn btn-prev" onclick="prevQ()">上一题</button>` : '<div></div>'}
+      <button class="nav-btn btn-next" onclick="nextQ()" ${navNext ? '' : 'disabled'}>${currentQ === questions.length ? '查看结果' : '下一题'}</button>
     </div>`;
 }
 
@@ -265,7 +266,7 @@ function calcScore() {
   for (let i = 0; i < questions.length; i++) {
     if (questions[i].multi) {
       const ma = multiAnswers[i] || [];
-      if (ma.includes(5)) score += 5; // 鐫＄湢寰堝ソ
+      if (ma.includes(5)) score += 5; // 睡眠很好
       else if (ma.length > 0 && !ma.includes(5)) score += 0;
     } else {
       if (answers[i] !== null) score += questions[i].opts[answers[i]].score;
@@ -276,12 +277,12 @@ function calcScore() {
 
 function getSleepType() {
   const q6 = multiAnswers[6] || [];
-  if (q6.includes(5)) return '鍋ュ悍鍨?;
-  if (q6.includes(0)) return '鐒﹁檻鍨?;
-  if (q6.includes(1)) return '鐜鍨?;
-  if (q6.includes(2)) return '韬綋鍨?;
-  if (q6.includes(3)) return '涔犳儻鍨?;
-  return '缁煎悎鍨?;
+  if (q6.includes(5)) return '健康型';
+  if (q6.includes(0)) return '焦虑型';
+  if (q6.includes(1)) return '环境型';
+  if (q6.includes(2)) return '身体型';
+  if (q6.includes(3)) return '习惯型';
+  return '综合型';
 }
 
 function showResult() {
@@ -292,69 +293,69 @@ function showResult() {
 
   let grade, gradeColor, gradeDesc;
   if (pct >= 80) {
-    grade = '浼樿川鐫＄湢'; gradeColor = '#4ade80';
-    gradeDesc = '鎮ㄧ殑鐫＄湢璐ㄩ噺闈炲父濂斤紝韬綋鎭㈠鍏呭垎锛岃缁х画淇濇寔鑹ソ鐨勭潯鐪犱範鎯€?;
+    grade = '优质睡眠'; gradeColor = '#4ade80';
+    gradeDesc = '您的睡眠质量非常好，身体恢复充分，请继续保持良好的睡眠习惯。';
   } else if (pct >= 60) {
-    grade = '涓€鑸潯鐪?; gradeColor = '#facc15';
-    gradeDesc = '鎮ㄧ殑鐫＄湢璐ㄩ噺鏈夋彁鍗囩┖闂达紝閮ㄥ垎鐫＄湢涔犳儻闇€瑕佽皟鏁淬€?;
+    grade = '一般睡眠'; gradeColor = '#facc15';
+    gradeDesc = '您的睡眠质量有提升空间，部分睡眠习惯需要调整。';
   } else if (pct >= 40) {
-    grade = '鐫＄湢娆犱匠'; gradeColor = '#fb923c';
-    gradeDesc = '鎮ㄧ殑鐫＄湢璐ㄩ噺鍋忎綆锛屽缓璁紩璧烽噸瑙嗭紝鍙婃椂璋冩暣浣滄伅涔犳儻銆?;
+    grade = '睡眠欠佳'; gradeColor = '#fb923c';
+    gradeDesc = '您的睡眠质量偏低，建议引起重视，及时调整作息习惯。';
   } else {
-    grade = '鐫＄湢闅滅'; gradeColor = '#f87171';
-    gradeDesc = '鎮ㄧ殑鐫＄湢璐ㄩ噺杈冨樊锛屽彲鑳藉瓨鍦ㄧ潯鐪犻殰纰嶏紝寤鸿鍜ㄨ涓撲笟鍖荤敓銆?;
+    grade = '睡眠障碍'; gradeColor = '#f87171';
+    gradeDesc = '您的睡眠质量较差，可能存在睡眠障碍，建议咨询专业医生。';
   }
 
   const tips = {
-    '鐒﹁檻鍨?: [
-      { title: '馃 鐫″墠鏀炬澗璁粌', desc: '鐫″墠1灏忔椂鍋氭繁鍛煎惛銆佸啣鎯虫垨娓愯繘寮忚倢鑲夋斁鏉撅紝甯姪澶ц剳浠庡叴濂嬬姸鎬佸垏鎹㈠埌浼戞伅妯″紡銆? },
-      { title: '馃摀 娓呯┖澶ц剳', desc: '鐫″墠鎶婃槑澶╄鍋氱殑浜嬪啓鍦ㄧ焊涓婏紝鍛婅瘔澶ц剳"宸茬粡璁颁笅浜?锛屽噺灏戠潯鍓嶆€濈淮鍙嶅垗銆? }
+    '焦虑型': [
+      { title: '🧠 睡前放松训练', desc: '睡前1小时做深呼吸、冥想或渐进式肌肉放松，帮助大脑从兴奋状态切换到休息模式。' },
+      { title: '📓 清空大脑', desc: '睡前把明天要做的事写在纸上，告诉大脑"已经记下了"，减少睡前思维反刍。' }
     ],
-    '鐜鍨?: [
-      { title: '馃寫 浼樺寲鐫＄湢鐜', desc: '浣跨敤閬厜绐楀笜銆佺溂缃┿€佽€冲锛屼繚鎸佸崸瀹ゆ俯搴?8-22鈩冿紝钀ラ€犳渶浣崇潯鐪犵幆澧冦€? },
-      { title: '馃摰 鐢靛瓙璁惧绠＄悊', desc: '鐫″墠1灏忔椂鍋滄浣跨敤鎵嬫満/鐢佃剳锛岃摑鍏変細鎶戝埗瑜粦绱犲垎娉岋紝褰卞搷鍏ョ潯銆? }
+    '环境型': [
+      { title: '🌑 优化睡眠环境', desc: '使用遮光窗帘、眼罩、耳塞，保持卧室温度18-22℃，营造最佳睡眠环境。' },
+      { title: '📵 电子设备管理', desc: '睡前1小时停止使用手机/电脑，蓝光会抑制褪黑素分泌，影响入睡。' }
     ],
-    '韬綋鍨?: [
-      { title: '馃彞 鎺掓煡韬綋鍘熷洜', desc: '鎵撻季銆佸懠鍚告殏鍋溿€佸叧鑺傜柤鐥涚瓑韬綋闂浼氫弗閲嶅奖鍝嶇潯鐪狅紝寤鸿鍒板尰闄㈢潯鐪犵妫€鏌ャ€? },
-      { title: '鈿栵笍 浣撻噸绠＄悊', desc: '瓒呴噸浼氬鍔犵潯鐪犲懠鍚告殏鍋滈闄╋紝浣撻噸绠＄悊浜у搧鍙府鍔╂敼鍠勮繖涓€鐘跺喌銆? }
+    '身体型': [
+      { title: '🏥 排查身体原因', desc: '打鼾、呼吸暂停、关节疼痛等身体问题会严重影响睡眠，建议到医院睡眠科检查。' },
+      { title: '⚖️ 体重管理', desc: '超重会增加睡眠呼吸暂停风险，体重管理产品可帮助改善这一状况。' }
     ],
-    '涔犳儻鍨?: [
-      { title: '馃摫 寤虹珛鏁板瓧瀹电', desc: '鐫″墠1.5灏忔椂鍋滄浣跨敤鎵嬫満锛屽彲鐢ㄧ焊璐ㄤ功銆佽交闊充箰鏇夸唬鍒疯棰戙€? },
-      { title: '鈴?鍥哄畾浣滄伅鏃堕棿', desc: '姣忓ぉ鍚屼竴鏃堕棿涓婂簥銆佸悓涓€鏃堕棿璧峰簥锛堝寘鎷懆鏈級锛岃缁冪敓鐗╅挓銆? }
+    '习惯型': [
+      { title: '📱 建立数字宵禁', desc: '睡前1.5小时停止使用手机，可用纸质书、轻音乐替代刷视频。' },
+      { title: '⏰ 固定作息时间', desc: '每天同一时间上床、同一时间起床（包括周末），训练生物钟。' }
     ],
-    '鍋ュ悍鍨?: [
-      { title: '鉁?淇濇寔鑹ソ涔犳儻', desc: '鎮ㄧ殑鐫＄湢涔犳儻寰堝ソ锛佺户缁繚鎸佽寰嬩綔鎭紝閬垮厤鐔鐮村潖宸叉湁鐨勫ソ鑺傚銆? },
-      { title: '馃洝锔?棰勯槻鐫＄湢閫€鍖?, desc: '闅忕潃骞撮緞澧為暱锛岀潯鐪犺川閲忓彲鑳借嚜鐒朵笅闄嶏紝鎻愬墠鍋氬ソ鍋ュ悍绠＄悊寰堥噸瑕併€? }
+    '健康型': [
+      { title: '✅ 保持良好习惯', desc: '您的睡眠习惯很好！继续保持规律作息，避免熬夜破坏已有的好节奏。' },
+      { title: '🛡️ 预防睡眠退化', desc: '随着年龄增长，睡眠质量可能自然下降，提前做好健康管理很重要。' }
     ],
-    '缁煎悎鍨?: [
-      { title: '馃攳 鍏ㄩ潰鎺掓煡鍘熷洜', desc: '鎮ㄧ殑鐫＄湢闂鍙兘鐢卞绉嶅洜绱犲彔鍔犲鑷达紝寤鸿浠庣幆澧冦€佷範鎯€佽韩浣撲笁鏂归潰鍚屾椂璋冩暣銆? },
-      { title: '馃懆鈥嶁殨锔?瀵绘眰涓撲笟甯姪', desc: '缁煎悎鍨嬬潯鐪犻棶棰樺缓璁挩璇㈢潯鐪犱笓绉戝尰鐢燂紝蹇呰鏃惰繘琛岀潯鐪犵洃娴嬨€? }
+    '综合型': [
+      { title: '🔍 全面排查原因', desc: '您的睡眠问题可能由多种因素叠加导致，建议从环境、习惯、身体三方面同时调整。' },
+      { title: '👨‍⚕️ 寻求专业帮助', desc: '综合型睡眠问题建议咨询睡眠专科医生，必要时进行睡眠监测。' }
     ]
   };
 
-  const typeTips = tips[sleepType] || tips['缁煎悎鍨?];
+  const typeTips = tips[sleepType] || tips['综合型'];
 
   document.getElementById('progressFill').style.width = '100%';
 
   document.getElementById('app').innerHTML = `
     <div class="result-header">
       <div class="result-score">${pct}</div>
-      <div style="font-size:14px;color:#a0c4d8;">鐫＄湢鍋ュ悍璇勫垎锛堟弧鍒?00锛?/div>
+      <div style="font-size:14px;color:#a0c4d8;">睡眠健康评分（满分100）</div>
       <div class="result-grade" style="color:${gradeColor}">${grade}</div>
-      <div class="result-type">${sleepType}鐫＄湢</div>
+      <div class="result-type">${sleepType}睡眠</div>
     </div>
 
     <div class="result-section">
-      <h3>馃搳 璇勪及缁撴灉</h3>
+      <h3>📊 评估结果</h3>
       <p>${gradeDesc}</p>
       <div class="highlight-box">
-        <p>鎮ㄧ殑鐫＄湢绫诲瀷锛?strong style="color:#7ec8e3">${sleepType}鐫＄湢</strong></p>
-        <p>缁煎悎璇勫垎锛?{pct} 鍒嗭紙${totalScore}/${maxScore}锛?/p>
+        <p>您的睡眠类型：<strong style="color:#7ec8e3">${sleepType}睡眠</strong></p>
+        <p>综合评分：${pct} 分（${totalScore}/${maxScore}）</p>
       </div>
     </div>
 
     <div class="result-section">
-      <h3>馃挕 涓€у寲鏀瑰杽寤鸿</h3>
+      <h3>💡 个性化改善建议</h3>
       ${typeTips.map(t => `
         <div class="tip-card">
           <h4>${t.title}</h4>
@@ -363,38 +364,38 @@ function showResult() {
     </div>
 
     <div class="result-section">
-      <h3>馃尶 鐫＄湢涓庡仴搴风殑鍏崇郴</h3>
-      <p>鐜颁唬鍖诲鐮旂┒琛ㄦ槑锛?/p>
+      <h3>🌿 睡眠与健康的关系</h3>
+      <p>现代医学研究表明：</p>
       <ul>
-        <li><strong>鍏嶇柅鍔涳細</strong>鐫＄湢涓嶈冻浼氬鑷村厤鐤姏涓嬮檷30%浠ヤ笂锛屾洿瀹规槗鐢熺梾</li>
-        <li><strong>浣撻噸绠＄悊锛?/strong>鐫＄湢涓嶈冻浼氬奖鍝嶇槮绱犲垎娉岋紝澧炲姞椋熸锛屽鑷翠綋閲嶅鍔?/li>
-        <li><strong>蹇冭绠★細</strong>闀挎湡鐫＄湢涓嶈冻鏄珮琛€鍘嬨€佸績鑴忕梾鐨勯噸瑕佸嵄闄╁洜绱?/li>
-        <li><strong>澶ц剳鍋ュ悍锛?/strong>鐫＄湢鏄ぇ鑴戞竻鐞嗕唬璋㈠簾鐗╃殑鍏抽敭鏃舵湡锛岄暱鏈熺己瑙夊鍔犺€佸勾鐥村憜椋庨櫓</li>
+        <li><strong>免疫力：</strong>睡眠不足会导致免疫力下降30%以上，更容易生病</li>
+        <li><strong>体重管理：</strong>睡眠不足会影响瘦素分泌，增加食欲，导致体重增加</li>
+        <li><strong>心血管：</strong>长期睡眠不足是高血压、心脏病的重要危险因素</li>
+        <li><strong>大脑健康：</strong>睡眠是大脑清理代谢废物的关键时期，长期缺觉增加老年痴呆风险</li>
       </ul>
       <div class="highlight-box" style="margin-top:12px;">
-        <p>馃挕 <strong>娓╅Θ鎻愮ず锛?/strong>鐫＄湢闂寰€寰€鏄韩浣撳彂鍑虹殑鍋ュ悍棰勮淇″彿锛岄暱鏈熷拷瑙嗗彲鑳藉鑷存洿涓ラ噸鐨勫仴搴烽棶棰樸€傚仛濂藉仴搴风鐞嗭紝浠庢敼鍠勭潯鐪犲紑濮嬨€?/p>
+        <p>💡 <strong>温馨提示：</strong>睡眠问题往往是身体发出的健康预警信号，长期忽视可能导致更严重的健康问题。做好健康管理，从改善睡眠开始。</p>
       </div>
     </div>
 
     <div class="result-section">
-      <h3>馃洝锔?鍋ュ悍淇濋殰寤鸿</h3>
-      <p>鐫＄湢璐ㄩ噺宸線寰€鏄韩浣撳仴搴风姸鍐电殑"鏅撮洦琛?銆傚綋韬綋鍑虹幇闂鏃讹紝鐫＄湢寰€寰€鏄渶鍏堝彈鍒板奖鍝嶇殑銆?/p>
-      <p style="margin-top:10px;">濡傛灉鎮ㄦ垨瀹朵汉瀛樺湪闀挎湡鐫＄湢闂锛屽缓璁細</p>
+      <h3>🛡️ 健康保障建议</h3>
+      <p>睡眠质量差往往是身体健康状况的"晴雨表"。当身体出现问题时，睡眠往往是最先受到影响的。</p>
+      <p style="margin-top:10px;">如果您或家人存在长期睡眠问题，建议：</p>
       <ul style="margin-top:8px;">
-        <li>瀹氭湡浣撴锛屽叧娉ㄨ鍘嬨€佽绯栥€佸績鑴忓仴搴?/li>
-        <li>閰嶇疆鍚堥€傜殑鍖荤枟淇濋櫓锛屽簲瀵瑰彲鑳界殑鍋ュ悍椋庨櫓</li>
-        <li>瑙勫垝闀挎湡鎶ょ悊淇濋殰锛岄槻鑼冭€佸勾澶辫兘椋庨櫓</li>
+        <li>定期体检，关注血压、血糖、心脏健康</li>
+        <li>配置合适的医疗保险，应对可能的健康风险</li>
+        <li>规划长期护理保障，防范老年失能风险</li>
       </ul>
     </div>
 
     <div class="contact-box">
-      <p class="contact-name">鍚曞媷鍐涖€愬钩瀹夐噾铻嶇鎶€闆嗗洟銆?/p>
-      <p style="margin:8px 0 4px;font-size:12px;color:#7ec8e3;">馃摫 鎵爜娣诲姞寰俊 路 鑾峰彇涓€瀵逛竴鍋ュ悍瑙勫垝寤鸿</p>
-      <img src="qrcode-wechat.jpg" alt="寰俊浜岀淮鐮?>
-      <p>涓撲笟鎻愪緵锛氱潯鐪犲仴搴风鐞?路 鍖荤枟淇濋櫓瑙勫垝 路 璐㈠瘜淇濋殰鏂规</p>
+      <p class="contact-name">吕勇军【平安金融科技集团】</p>
+      <p style="margin:8px 0 4px;font-size:12px;color:#7ec8e3;">📱 扫码添加微信 · 获取一对一健康规划建议</p>
+      <img src="qrcode-wechat.jpg" alt="微信二维码">
+      <p>专业提供：睡眠健康管理 · 医疗保险规划 · 财富保障方案</p>
     </div>
 
-    <button class="restart-btn" onclick="restart()">閲嶆柊娴嬭瘎</button>
+    <button class="restart-btn" onclick="restart()">重新测评</button>
   `;
 }
 
