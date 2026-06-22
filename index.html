@@ -5,341 +5,166 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>睡眠质量健康测评 - 吕勇军【平安金融科技集团】</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: linear-gradient(135deg, #0c1426 0%, #1a2744 50%, #0f1f3d 100%); color: #e8edf5; min-height: 100vh; }
-
-.header { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%); padding: 20px 16px 16px; text-align: center; border-bottom: 2px solid #3d7ab8; }
-.header h1 { font-size: 20px; color: #7ec8e3; margin-bottom: 6px; }
-.header p { font-size: 12px; color: #a0c4d8; }
-
-.progress-bar { height: 4px; background: #1a2744; margin: 0 16px; border-radius: 2px; overflow: hidden; }
-.progress-fill { height: 100%; background: linear-gradient(90deg, #3d7ab8, #7ec8e3); transition: width 0.3s; }
-
-.container { max-width: 420px; margin: 0 auto; padding: 20px 16px 100px; }
-
-/* 首页 */
-.hero { text-align: center; padding: 30px 0; }
-.hero-icon { font-size: 64px; margin-bottom: 16px; }
-.hero h2 { font-size: 22px; color: #7ec8e3; margin-bottom: 12px; }
-.hero-desc { font-size: 14px; color: #a0c4d8; line-height: 1.8; margin-bottom: 24px; }
-.start-btn { display: block; width: 100%; padding: 16px; background: linear-gradient(135deg, #3d7ab8, #5a9fd4); color: #fff; border: none; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; }
-.start-btn:active { opacity: 0.8; }
-
-/* 问题页 */
-.question-card { background: rgba(30,58,95,0.6); border-radius: 16px; padding: 24px 20px; margin-bottom: 20px; border: 1px solid rgba(126,200,227,0.2); }
-.question-num { font-size: 12px; color: #5a9fd4; margin-bottom: 8px; }
-.question-text { font-size: 17px; font-weight: 600; line-height: 1.6; margin-bottom: 20px; }
-
-/* 选项 */
-.option { display: flex; align-items: flex-start; padding: 14px 16px; margin-bottom: 10px; background: rgba(126,200,227,0.08); border-radius: 10px; border: 1px solid rgba(126,200,227,0.15); cursor: pointer; transition: all 0.2s; }
-.option:active { background: rgba(126,200,227,0.2); }
-.option.selected { background: rgba(61,122,184,0.3); border-color: #5a9fd4; }
-.option input { display: none; }
-.option-label { font-size: 14px; line-height: 1.6; color: #c8dce8; flex: 1; }
-
-/* 导航 */
-.nav { display: flex; gap: 12px; margin-top: 20px; }
-.nav-btn { flex: 1; padding: 14px; border-radius: 10px; border: none; font-size: 15px; cursor: pointer; }
-.btn-prev { background: rgba(126,200,227,0.1); color: #7ec8e3; }
-.btn-next { background: linear-gradient(135deg, #3d7ab8, #5a9fd4); color: #fff; }
-.btn-next:disabled { opacity: 0.4; cursor: not-allowed; }
-
-/* 结果页 */
-.result-header { text-align: center; padding: 30px 0 20px; }
-.result-score { font-size: 72px; font-weight: 800; background: linear-gradient(135deg, #7ec8e3, #3d7ab8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.result-grade { font-size: 20px; margin-top: 8px; font-weight: 600; }
-.result-type { display: inline-block; padding: 6px 20px; background: rgba(126,200,227,0.15); border-radius: 20px; font-size: 14px; color: #7ec8e3; margin-top: 10px; }
-
-.result-section { background: rgba(30,58,95,0.6); border-radius: 16px; padding: 20px; margin-bottom: 16px; border: 1px solid rgba(126,200,227,0.15); }
-.result-section h3 { font-size: 16px; color: #7ec8e3; margin-bottom: 12px; }
-.result-section p, .result-section li { font-size: 14px; color: #c8dce8; line-height: 1.8; }
-.result-section ul { padding-left: 20px; }
-
-.highlight-box { background: rgba(61,122,184,0.15); border-radius: 12px; padding: 16px; margin: 16px 0; border-left: 3px solid #5a9fd4; }
-.highlight-box p { font-size: 14px; color: #d8e8f0; line-height: 1.8; }
-
-.tip-card { background: rgba(126,200,227,0.08); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
-.tip-card h4 { font-size: 14px; color: #a0d8ef; margin-bottom: 6px; }
-.tip-card p { font-size: 13px; color: #a0c4d8; line-height: 1.7; }
-
-.contact-box { text-align: center; margin: 24px 0; padding: 20px; background: rgba(126,200,227,0.08); border-radius: 16px; border: 1px solid rgba(126,200,227,0.2); }
-.contact-box img { width: 160px; height: 160px; border-radius: 8px; margin: 12px auto; display: block; }
-.contact-box p { font-size: 13px; color: #a0c4d8; margin-top: 8px; }
-.contact-name { font-size: 16px; font-weight: 600; color: #7ec8e3; }
-
-.restart-btn { display: block; width: 100%; padding: 14px; background: rgba(126,200,227,0.1); color: #7ec8e3; border: 1px solid rgba(126,200,227,0.3); border-radius: 10px; font-size: 15px; cursor: pointer; margin-top: 16px; }
-
-@media(max-width:420px) { .container { padding: 16px 12px 100px; } }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:linear-gradient(135deg,#0c1426,#1a2744 50%,#0f1f3d);color:#e8edf5;min-height:100vh}
+.header{background:linear-gradient(135deg,#1e3a5f,#2d5a87);padding:20px 16px 16px;text-align:center;border-bottom:2px solid #3d7ab8}
+.header h1{font-size:20px;color:#7ec8e3;margin-bottom:6px}
+.header p{font-size:12px;color:#a0c4d8}
+.progress-bar{height:4px;background:#1a2744;margin:0 16px;border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#3d7ab8,#7ec8e3);transition:width .3s}
+.container{max-width:420px;margin:0 auto;padding:20px 16px 100px}
+.hero{text-align:center;padding:30px 0}
+.hero-icon{font-size:64px;margin-bottom:16px}
+.hero h2{font-size:22px;color:#7ec8e3;margin-bottom:12px}
+.hero-desc{font-size:14px;color:#a0c4d8;line-height:1.8;margin-bottom:24px}
+.start-btn{display:block;width:100%;padding:16px;background:linear-gradient(135deg,#3d7ab8,#5a9fd4);color:#fff;border:none;border-radius:12px;font-size:18px;font-weight:700;cursor:pointer}
+.start-btn:active{opacity:.8}
+.question-card{background:rgba(30,58,95,.6);border-radius:16px;padding:24px 20px;margin-bottom:20px;border:1px solid rgba(126,200,227,.2)}
+.question-num{font-size:12px;color:#5a9fd4;margin-bottom:8px}
+.question-text{font-size:17px;font-weight:600;line-height:1.6;margin-bottom:20px}
+.option{display:flex;align-items:flex-start;padding:14px 16px;margin-bottom:10px;background:rgba(126,200,227,.08);border-radius:10px;border:1px solid rgba(126,200,227,.15);cursor:pointer;transition:all .2s}
+.option:active{background:rgba(126,200,227,.2)}
+.option.selected{background:rgba(61,122,184,.3);border-color:#5a9fd4}
+.option input{display:none}
+.option-label{font-size:14px;line-height:1.6;color:#c8dce8;flex:1}
+.nav{display:flex;gap:12px;margin-top:20px}
+.nav-btn{flex:1;padding:14px;border-radius:10px;border:none;font-size:15px;cursor:pointer}
+.btn-prev{background:rgba(126,200,227,.1);color:#7ec8e3}
+.btn-next{background:linear-gradient(135deg,#3d7ab8,#5a9fd4);color:#fff}
+.btn-next:disabled{opacity:.4;cursor:not-allowed}
+.result-header{text-align:center;padding:30px 0 20px}
+.result-score{font-size:72px;font-weight:800;background:linear-gradient(135deg,#7ec8e3,#3d7ab8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.result-grade{font-size:20px;margin-top:8px;font-weight:600}
+.result-type{display:inline-block;padding:6px 20px;background:rgba(126,200,227,.15);border-radius:20px;font-size:14px;color:#7ec8e3;margin-top:10px}
+.result-section{background:rgba(30,58,95,.6);border-radius:16px;padding:20px;margin-bottom:16px;border:1px solid rgba(126,200,227,.15)}
+.result-section h3{font-size:16px;color:#7ec8e3;margin-bottom:12px}
+.result-section p,.result-section li{font-size:14px;color:#c8dce8;line-height:1.8}
+.result-section ul{padding-left:20px}
+.highlight-box{background:rgba(61,122,184,.15);border-radius:12px;padding:16px;margin:16px 0;border-left:3px solid #5a9fd4}
+.highlight-box p{font-size:14px;color:#d8e8f0;line-height:1.8}
+.tip-card{background:rgba(126,200,227,.08);border-radius:10px;padding:14px;margin-bottom:10px}
+.tip-card h4{font-size:14px;color:#a0d8ef;margin-bottom:6px}
+.tip-card p{font-size:13px;color:#a0c4d8;line-height:1.7}
+.contact-box{text-align:center;margin:24px 0;padding:20px;background:rgba(126,200,227,.08);border-radius:16px;border:1px solid rgba(126,200,227,.2)}
+.contact-box img{width:160px;height:160px;border-radius:8px;margin:12px auto;display:block}
+.contact-box p{font-size:13px;color:#a0c4d8;margin-top:8px}
+.contact-name{font-size:16px;font-weight:600;color:#7ec8e3}
+.restart-btn{display:block;width:100%;padding:14px;background:rgba(126,200,227,.1);color:#7ec8e3;border:1px solid rgba(126,200,227,.3);border-radius:10px;font-size:15px;cursor:pointer;margin-top:16px}
+@media(max-width:420px){.container{padding:16px 12px 100px}}
 </style>
 </head>
 <body>
-
-<div class="header">
-  <h1>🌙 睡眠质量健康测评</h1>
-  <p>科学评估您的睡眠质量，提供个性化改善建议</p>
-</div>
+<div class="header"><h1>🌙 睡眠质量健康测评</h1><p>科学评估您的睡眠质量，提供个性化改善建议</p></div>
 <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 <div class="container" id="app"></div>
-
+<div id="errBox" style="display:none;position:fixed;top:0;left:0;right:0;background:#f44;color:#fff;padding:12px;font-size:13px;z-index:9999;white-space:pre-wrap"></div>
 <script>
-window.questions = [
-  {
-    q: "近一个月内，您通常几点上床睡觉？",
-    opts: [
-      { text: "22:00 之前", score: 5 },
-      { text: "22:00 - 23:00", score: 4 },
-      { text: "23:00 - 00:00", score: 2 },
-      { text: "00:00 之后", score: 0 }
-    ]
-  },
-  {
-    q: "您上床后通常需要多长时间才能入睡？",
-    opts: [
-      { text: "15 分钟以内", score: 5 },
-      { text: "15 - 30 分钟", score: 3 },
-      { text: "30 - 60 分钟", score: 1 },
-      { text: "60 分钟以上", score: 0 }
-    ]
-  },
-  {
-    q: "夜间是否会频繁醒来？",
-    opts: [
-      { text: "基本不会，一觉到天亮", score: 5 },
-      { text: "偶尔醒来 1 次", score: 3 },
-      { text: "每晚醒来 2-3 次", score: 1 },
-      { text: "频繁醒来，很难再入睡", score: 0 }
-    ]
-  },
-  {
-    q: "早晨醒来后，您的状态通常是？",
-    opts: [
-      { text: "精神饱满，精力充沛", score: 5 },
-      { text: "还算清醒，需要一点时间恢复", score: 3 },
-      { text: "比较疲惫，想继续睡", score: 1 },
-      { text: "非常疲惫，整天都提不起精神", score: 0 }
-    ]
-  },
-  {
-    q: "您平均每晚实际睡眠时间大约是多少？",
-    opts: [
-      { text: "7 小时以上", score: 5 },
-      { text: "6 - 7 小时", score: 3 },
-      { text: "5 - 6 小时", score: 1 },
-      { text: "不足 5 小时", score: 0 }
-    ]
-  },
-  {
-    q: "白天是否经常感到困倦或打瞌睡？",
-    opts: [
-      { text: "从不，白天精神状态很好", score: 5 },
-      { text: "偶尔，但不影响工作", score: 3 },
-      { text: "经常，影响工作效率", score: 1 },
-      { text: "几乎全天都困，严重影响生活", score: 0 }
-    ]
-  },
-  {
-    q: "入睡困难的主要原因是什么？（可多选）",
-    multi: true,
-    opts: [
-      { text: "思虑过多，脑子停不下来", tag: "焦虑型" },
-      { text: "周围环境吵闹或光线太亮", tag: "环境型" },
-      { text: "身体不适（疼痛、呼吸不畅等）", tag: "身体型" },
-      { text: "睡前玩手机/刷视频", tag: "习惯型" },
-      { text: "没有明显原因，就是睡不着", tag: "不明型" },
-      { text: "睡眠很好，没有入睡困难", tag: "健康型" }
-    ]
-  },
-  {
-    q: "您的睡眠质量对情绪的影响程度？",
-    opts: [
-      { text: "睡眠好，情绪也好", score: 5 },
-      { text: "偶尔因睡眠不足而烦躁", score: 3 },
-      { text: "经常因睡不好而焦虑/抑郁", score: 1 },
-      { text: "长期睡眠差，情绪严重受影响", score: 0 }
-    ]
-  },
-  {
-    q: "您是否打鼾或有呼吸暂停现象？",
-    opts: [
-      { text: "从不打鼾，呼吸顺畅", score: 5 },
-      { text: "偶尔打鼾，不影响睡眠", score: 3 },
-      { text: "经常打鼾，伴侣反映有呼吸暂停", score: 1 },
-      { text: "严重打鼾，白天极度困倦", score: 0 }
-    ]
-  },
-  {
-    q: "您对目前的睡眠质量是否满意？",
-    opts: [
-      { text: "非常满意，睡眠质量很好", score: 5 },
-      { text: "比较满意，偶尔不好", score: 3 },
-      { text: "不太满意，经常睡不好", score: 1 },
-      { text: "非常不满意，严重影响生活", score: 0 }
-    ]
-  }
+window.addEventListener('error', function(e){
+  var errBox = document.getElementById('errBox');
+  if(errBox){errBox.style.display='block';errBox.textContent='JS错误: '+e.message+' 在 '+e.filename+':'+e.lineno;}
+});
+window.Q = [
+  {q:"近一个月，您通常几点上床？",o:[{t:"22:00前",s:5},{t:"22:00-23:00",s:4},{t:"23:00-00:00",s:2},{t:"00:00后",s:0}]},
+  {q:"上床后通常多久入睡？",o:[{t:"15分钟内",s:5},{t:"15-30分钟",s:3},{t:"30-60分钟",s:1},{t:"60分钟以上",s:0}]},
+  {q:"夜间是否频繁醒来？",o:[{t:"基本不会，一觉到天亮",s:5},{t:"偶尔醒来1次",s:3},{t:"每晚醒来2-3次",s:1},{t:"频繁醒来，很难再入睡",s:0}]},
+  {q:"早晨醒来后，状态通常是？",o:[{t:"精神饱满，精力充沛",s:5},{t:"还算清醒，需要一点时间恢复",s:3},{t:"比较疲惫，想继续睡",s:1},{t:"非常疲惫，整天都提不起精神",s:0}]},
+  {q:"平均每晚实际睡眠时间大约是？",o:[{t:"7小时以上",s:5},{t:"6-7小时",s:3},{t:"5-6小时",s:1},{t:"不足5小时",s:0}]},
+  {q:"白天是否经常感到困倦或打瞌睡？",o:[{t:"从不，白天精神状态很好",s:5},{t:"偶尔，但不影响工作",s:3},{t:"经常，影响工作效率",s:1},{t:"几乎全天都困，严重影响生活",s:0}]},
+  {q:"入睡困难的主要原因是什么？（可多选）",m:1,o:[{t:"思虑过多，脑子停不下来",tag:"焦虑型"},{t:"周围环境吵闹或光线太亮",tag:"环境型"},{t:"身体不适（疼痛、呼吸不畅等）",tag:"身体型"},{t:"睡前玩手机/刷视频",tag:"习惯型"},{t:"没有明显原因，就是睡不着",tag:"不明型"},{t:"睡眠很好，没有入睡困难",tag:"健康型"}]},
+  {q:"睡眠质量对情绪的影响程度？",o:[{t:"睡眠好，情绪也好",s:5},{t:"偶尔因睡眠不足而烦躁",s:3},{t:"经常因睡不好而焦虑/抑郁",s:1},{t:"长期睡眠差，情绪严重受影响",s:0}]},
+  {q:"您是否打鼾或有呼吸暂停现象？",o:[{t:"从不打鼾，呼吸顺畅",s:5},{t:"偶尔打鼾，不影响睡眠",s:3},{t:"经常打鼾，伴侣反映有呼吸暂停",s:1},{t:"严重打鼾，白天极度困倦",s:0}]},
+  {q:"您对目前的睡眠质量是否满意？",o:[{t:"非常满意，睡眠质量很好",s:5},{t:"比较满意，偶尔不好",s:3},{t:"不太满意，经常睡不好",s:1},{t:"非常不满意，严重影响生活",s:0}]}
 ];
-
-window.currentQ = 0;
-window.answers = new Array(window.questions.length).fill(null);
-window.multiAnswers = {};
-
-window.render = function() {
-  var app = document.getElementById('app');
-  if (!app) return;
-  var pct = (window.currentQ / window.questions.length * 100).toFixed(0);
-  document.getElementById('progressFill').style.width = pct + '%';
-
-  if (window.currentQ === 0) {
-    app.innerHTML = '<div class="hero"><div class="hero-icon">🌙</div><h2>睡眠质量健康测评</h2><p class="hero-desc">10 道科学睡眠问题<br>精准评估您的睡眠质量<br>获取个性化改善方案</p><div style="margin:20px 0;font-size:13px;color:#7ec8e3;">⏱ 约 2 分钟 &nbsp;|&nbsp; 📊 科学评分 &nbsp;|&nbsp; 💡 个性建议</div><button class="start-btn" onclick="window.start()">开始测评</button></div>';
-    return;
-  }
-
-  if (window.currentQ > window.questions.length) {
-    window.showResult();
-    return;
-  }
-
-  var q = window.questions[window.currentQ - 1];
-  var isMulti = !!q.multi;
-  var val = isMulti ? (window.multiAnswers[window.currentQ - 1] || []) : window.answers[window.currentQ - 1];
-  var navPrev = window.currentQ > 1;
-  var navNext = isMulti ? (val.length > 0) : (val !== null);
-
-  var optionsHtml = q.opts.map(function(opt, i) {
-    if (isMulti) {
-      var checked = val.indexOf(i) >= 0;
-      return '<div class="option ' + (checked ? 'selected' : '') + '" onclick="window.toggleMulti(' + (window.currentQ - 1) + ',' + i + ')"><input type="checkbox" ' + (checked ? 'checked' : '') + '><span class="option-label">' + opt.text + '</span></div>';
-    } else {
-      return '<div class="option ' + (val === i ? 'selected' : '') + '" onclick="window.selectOpt(' + (window.currentQ - 1) + ',' + i + ')"><input type="radio" name="q' + (window.currentQ - 1) + '" ' + (val === i ? 'checked' : '') + '><span class="option-label">' + opt.text + '</span></div>';
+window.C=0; window.A=new Array(10).fill(null); window.M={};
+window.render=function(){
+  try{
+    var app=document.getElementById('app'); if(!app)return;
+    var pct=Math.round(window.C/window.Q.length*100);
+    document.getElementById('progressFill').style.width=pct+'%';
+    if(window.C===0){
+      app.innerHTML='<div class="hero"><div class="hero-icon">🌙</div><h2>睡眠质量健康测评</h2><p style="font-size:14px;color:#a0c4d8;line-height:1.8;margin-bottom:24px;">10道科学睡眠问题<br>精准评估您的睡眠质量<br>获取个性化改善方案</p><div style="margin:20px 0;font-size:13px;color:#7ec8e3;">⏱ 约2分钟 &nbsp;|&nbsp; 📊 科学评分 &nbsp;|&nbsp; 💡 个性建议</div><button class="start-btn" onclick="window.goStart()">开始测评</button></div>';
+      return;
     }
-  }).join('');
-
-  var prevHtml = navPrev ? '<button class="nav-btn btn-prev" onclick="window.prevQ()">上一题</button>' : '<div></div>';
-  var nextText = window.currentQ === window.questions.length ? '查看结果' : '下一题';
-
-  app.innerHTML = '<div class="question-card"><div class="question-num">第 ' + window.currentQ + ' / ' + window.questions.length + ' 题' + (isMulti ? '（多选）' : '') + '</div><div class="question-text">' + q.q + '</div>' + optionsHtml + '</div><div class="nav">' + prevHtml + '<button class="nav-btn btn-next" onclick="window.nextQ()" ' + (navNext ? '' : 'disabled') + '>' + nextText + '</button></div>';
+    if(window.C>window.Q.length){window.showResult();return;}
+    var q=window.Q[window.C-1], isM=!!q.m, val=isM?(window.M[window.C-1]||[]):window.A[window.C-1];
+    var prev=window.C>1, nxt=isM?(val.length>0):(val!==null);
+    var opts='';
+    for(var i=0;i<q.o.length;i++){
+      if(isM){
+        var ck=(val.indexOf(i)>=0);
+        opts+='<div class="option '+(ck?'selected':'')+'" onclick="window.tg('+(window.C-1)+','+i+')"><input type="checkbox" '+(ck?'checked':'')+'><span class="option-label">'+q.o[i].t+'</span></div>';
+      }else{
+        opts+='<div class="option '+(val===i?'selected':'')+'" onclick="window.sel('+(window.C-1)+','+i+')"><input type="radio" name="q'+(window.C-1)+'" '+(val===i?'checked':'')+'><span class="option-label">'+q.o[i].t+'</span></div>';
+      }
+    }
+    var prevHtml=prev?'<button class="nav-btn btn-prev" onclick="window.goPrev()">上一题</button>':'<div></div>';
+    var nxtTxt=window.C===window.Q.length?'查看结果':'下一题';
+    app.innerHTML='<div class="question-card"><div class="question-num">第 '+window.C+' / '+window.Q.length+' 题'+(isM?'（多选）':'')+'</div><div class="question-text">'+q.q+'</div>'+opts+'</div><div class="nav">'+prevHtml+'<button class="nav-btn btn-next" onclick="window.goNext()" '+(nxt?'':'disabled')+'>'+nxtTxt+'</button></div>';
+  }catch(e){document.getElementById('errBox').style.display='block';document.getElementById('errBox').textContent='render错误:'+e.message;}
 };
-
-window.selectOpt = function(qi, oi) {
-  window.answers[qi] = oi;
+window.goStart=function(){window.C=1;window.render();}
+window.sel=function(qi,oi){window.A[qi]=oi;window.render();}
+window.tg=function(qi,oi){
+  if(!window.M[qi])window.M[qi]=[];
+  var a=window.M[qi],idx=a.indexOf(oi);
+  if(idx>=0)a.splice(idx,1);else a.push(oi);
   window.render();
-};
-
-window.toggleMulti = function(qi, oi) {
-  if (!window.multiAnswers[qi]) window.multiAnswers[qi] = [];
-  var arr = window.multiAnswers[qi];
-  var idx = arr.indexOf(oi);
-  if (idx >= 0) arr.splice(idx, 1); else arr.push(oi);
-  window.render();
-};
-
-window.nextQ = function() {
-  if (window.currentQ < window.questions.length) { window.currentQ++; window.render(); }
+}
+window.goNext=function(){
+  if(window.C<window.Q.length){window.C++;window.render();}
   else window.showResult();
-};
-
-window.prevQ = function() { if (window.currentQ > 1) { window.currentQ--; window.render(); } };
-
-window.start = function() { window.currentQ = 1; window.render(); };
-
-window.calcScore = function() {
-  var score = 0;
-  for (var i = 0; i < window.questions.length; i++) {
-    if (window.questions[i].multi) {
-      var ma = window.multiAnswers[i] || [];
-      if (ma.length > 0 && ma.indexOf(5) >= 0) score += 5;
-    } else {
-      if (window.answers[i] !== null) score += window.questions[i].opts[window.answers[i]].score;
+}
+window.goPrev=function(){if(window.C>1){window.C--;window.render();}}
+window.calcScore=function(){
+  var sc=0;
+  for(var i=0;i<window.Q.length;i++){
+    if(window.Q[i].m){
+      var ma=window.M[i]||[];
+      if(ma.length>0&&ma.indexOf(5)>=0)sc+=5;
+    }else{
+      if(window.A[i]!==null)sc+=window.Q[i].o[window.A[i]].s;
     }
   }
-  return score;
+  return sc;
+}
+window.getSleepType=function(){
+  var q6=window.M[6]||[];
+  if(q6.indexOf(5)>=0)return'健康型';
+  if(q6.indexOf(0)>=0)return'焦虑型';
+  if(q6.indexOf(1)>=0)return'环境型';
+  if(q6.indexOf(2)>=0)return'身体型';
+  if(q6.indexOf(3)>=0)return'习惯型';
+  return'综合型';
+}
+window.showResult=function(){
+  try{
+    var sc=window.calcScore(),mx=45,pct=Math.round(sc/mx*100),typ=window.getSleepType();
+    var grade,gc,gd;
+    if(pct>=80){grade='优质睡眠';gc='#4ade80';gd='您的睡眠质量非常好，身体恢复充分，请继续保持良好的睡眠习惯。';}
+    else if(pct>=60){grade='一般睡眠';gc='#facc15';gd='您的睡眠质量有提升空间，部分睡眠习惯需要调整。';}
+    else if(pct>=40){grade='睡眠欠佳';gc='#fb923c';gd='您的睡眠质量偏低，建议引起重视，及时调整作息习惯。';}
+    else{grade='睡眠障碍';gc='#f87171';gd='您的睡眠质量较差，可能存在睡眠障碍，建议咨询专业医生。';}
+    var tips={};
+    tips['焦虑型']=[{t:'🧠 睡前放松训练',d:'睡前1小时做深呼吸、冥想或渐进式肌肉放松，帮助大脑从兴奋状态切换到休息模式。'},{t:'📓 清空大脑',d:'睡前把明天要做的事写在纸上，告诉大脑"已经记下了"，减少睡前思维反刍。'}];
+    tips['环境型']=[{t:'🌑 优化睡眠环境',d:'使用遮光窗帘、眼罩、耳塞，保持卧室温度18-22℃，营造最佳睡眠环境。'},{t:'📵 电子设备管理',d:'睡前1小时停止使用手机/电脑，蓝光会抑制褪黑素分泌，影响入睡。'}];
+    tips['身体型']=[{t:'🏥 排查身体原因',d:'打鼾、呼吸暂停、关节疼痛等身体问题会严重影响睡眠，建议到医院睡眠科检查。'},{t:'⚖️ 体重管理',d:'超重会增加睡眠呼吸暂停风险，体重管理产品可帮助改善这一状况。'}];
+    tips['习惯型']=[{t:'📱 建立数字宵禁',d:'睡前1.5小时停止使用手机，可用纸质书、轻音乐替代刷视频。'},{t:'⏰ 固定作息时间',d:'每天同一时间上床、同一时间起床（包括周末），训练生物钟。'}];
+    tips['健康型']=[{t:'✅ 保持良好习惯',d:'您的睡眠习惯很好！继续保持规律作息，避免熬夜破坏已有的好节奏。'},{t:'🛡️ 预防睡眠退化',d:'随着年龄增长，睡眠质量可能自然下降，提前做好健康管理很重要。'}];
+    tips['综合型']=[{t:'🔍 全面排查原因',d:'您的睡眠问题可能由多种因素叠加导致，建议从环境、习惯、身体三方面同时调整。'},{t:'👨‍⚕️ 寻求专业帮助',d:'综合型睡眠问题建议咨询睡眠专科医生，必要时进行睡眠监测。'}];
+    var tt= tips[typ]||tips['综合型'],tpl='';
+    for(var i=0;i<tt.length;i++)tpl+='<div class="tip-card"><h4>'+tt[i].t+'</h4><p>'+tt[i].d+'</p></div>';
+    document.getElementById('progressFill').style.width='100%';
+    document.getElementById('app').innerHTML=
+      '<div class="result-header"><div class="result-score">'+pct+'</div><div style="font-size:14px;color:#a0c4d8;">睡眠健康评分（满分100）</div><div class="result-grade" style="color:'+gc+'">'+grade+'</div><div class="result-type">'+typ+'睡眠</div></div>'
+      +'<div class="result-section"><h3>📊 评估结果</h3><p>'+gd+'</p><div class="highlight-box"><p>您的睡眠类型：<strong style="color:#7ec8e3">'+typ+'睡眠</strong></p><p>综合评分：'+pct+' 分（'+sc+'/'+mx+'）</p></div></div>'
+      +'<div class="result-section"><h3>💡 个性化改善建议</h3>'+tpl+'</div>'
+      +'<div class="result-section"><h3>🌿 睡眠与健康的关系</h3><p>现代医学研究表明：</p><ul><li><strong>免疫力：</strong>睡眠不足会导致免疫力下降30%以上，更容易生病</li><li><strong>体重管理：</strong>睡眠不足会影响瘦素分泌，增加食欲，导致体重增加</li><li><strong>心血管：</strong>长期睡眠不足是高血压、心脏病的重要危险因素</li><li><strong>大脑健康：</strong>睡眠是大脑清理代谢废物的关键时期，长期缺觉增加老年痴呆风险</li></ul><div class="highlight-box" style="margin-top:12px;"><p>💡 <strong>温馨提示：</strong>睡眠问题往往是身体发出的健康预警信号，长期忽视可能导致更严重的健康问题。做好健康管理，从改善睡眠开始。</p></div></div>'
+      +'<div class="result-section"><h3>🛡️ 健康保障建议</h3><p>睡眠质量差往往是身体健康状况的"晴雨表"。当身体出现问题时，睡眠往往是最先受到影响的。</p><p style="margin-top:10px;">如果您或家人存在长期睡眠问题，建议：</p><ul style="margin-top:8px;"><li>定期体检，关注血压、血糖、心脏健康</li><li>配置合适的医疗保险，应对可能的健康风险</li><li>规划长期护理保障，防范老年失能风险</li></ul></div>'
+      +'<div class="contact-box"><p class="contact-name">吕勇军【平安金融科技集团】</p><p style="margin:8px 0 4px;font-size:12px;color:#7ec8e3;">📱 扫码添加微信 · 获取一对一健康规划建议</p><img src="qrcode-wechat.jpg" alt="微信二维码"><p>专业提供：睡眠健康管理 · 医疗保险规划 · 财富保障方案</p></div>'
+      +'<button class="restart-btn" onclick="window.goRestart()">重新测评</button>';
+  }catch(e){document.getElementById('errBox').style.display='block';document.getElementById('errBox').textContent='showResult错误:'+e.message;}
 };
-
-window.getSleepType = function() {
-  var q6 = window.multiAnswers[6] || [];
-  if (q6.indexOf(5) >= 0) return '健康型';
-  if (q6.indexOf(0) >= 0) return '焦虑型';
-  if (q6.indexOf(1) >= 0) return '环境型';
-  if (q6.indexOf(2) >= 0) return '身体型';
-  if (q6.indexOf(3) >= 0) return '习惯型';
-  return '综合型';
-};
-
-window.showResult = function() {
-  var totalScore = window.calcScore();
-  var maxScore = 45;
-  var pct = Math.round(totalScore / maxScore * 100);
-  var sleepType = window.getSleepType();
-
-  var grade, gradeColor, gradeDesc;
-  if (pct >= 80) {
-    grade = '优质睡眠'; gradeColor = '#4ade80';
-    gradeDesc = '您的睡眠质量非常好，身体恢复充分，请继续保持良好的睡眠习惯。';
-  } else if (pct >= 60) {
-    grade = '一般睡眠'; gradeColor = '#facc15';
-    gradeDesc = '您的睡眠质量有提升空间，部分睡眠习惯需要调整。';
-  } else if (pct >= 40) {
-    grade = '睡眠欠佳'; gradeColor = '#fb923c';
-    gradeDesc = '您的睡眠质量偏低，建议引起重视，及时调整作息习惯。';
-  } else {
-    grade = '睡眠障碍'; gradeColor = '#f87171';
-    gradeDesc = '您的睡眠质量较差，可能存在睡眠障碍，建议咨询专业医生。';
-  }
-
-  var tips = {
-    '焦虑型': [
-      { title: '🧠 睡前放松训练', desc: '睡前1小时做深呼吸、冥想或渐进式肌肉放松，帮助大脑从兴奋状态切换到休息模式。' },
-      { title: '📓 清空大脑', desc: '睡前把明天要做的事写在纸上，告诉大脑"已经记下了"，减少睡前思维反刍。' }
-    ],
-    '环境型': [
-      { title: '🌑 优化睡眠环境', desc: '使用遮光窗帘、眼罩、耳塞，保持卧室温度18-22℃，营造最佳睡眠环境。' },
-      { title: '📵 电子设备管理', desc: '睡前1小时停止使用手机/电脑，蓝光会抑制褪黑素分泌，影响入睡。' }
-    ],
-    '身体型': [
-      { title: '🏥 排查身体原因', desc: '打鼾、呼吸暂停、关节疼痛等身体问题会严重影响睡眠，建议到医院睡眠科检查。' },
-      { title: '⚖️ 体重管理', desc: '超重会增加睡眠呼吸暂停风险，体重管理产品可帮助改善这一状况。' }
-    ],
-    '习惯型': [
-      { title: '📱 建立数字宵禁', desc: '睡前1.5小时停止使用手机，可用纸质书、轻音乐替代刷视频。' },
-      { title: '⏰ 固定作息时间', desc: '每天同一时间上床、同一时间起床（包括周末），训练生物钟。' }
-    ],
-    '健康型': [
-      { title: '✅ 保持良好习惯', desc: '您的睡眠习惯很好！继续保持规律作息，避免熬夜破坏已有的好节奏。' },
-      { title: '🛡️ 预防睡眠退化', desc: '随着年龄增长，睡眠质量可能自然下降，提前做好健康管理很重要。' }
-    ],
-    '综合型': [
-      { title: '🔍 全面排查原因', desc: '您的睡眠问题可能由多种因素叠加导致，建议从环境、习惯、身体三方面同时调整。' },
-      { title: '👨‍⚕️ 寻求专业帮助', desc: '综合型睡眠问题建议咨询睡眠专科医生，必要时进行睡眠监测。' }
-    ]
-  };
-
-  var typeTips = tips[sleepType] || tips['综合型'];
-
-  document.getElementById('progressFill').style.width = '100%';
-
-  var tipsHtml = '';
-  for (var t = 0; t < typeTips.length; t++) {
-    tipsHtml += '<div class="tip-card"><h4>' + typeTips[t].title + '</h4><p>' + typeTips[t].desc + '</p></div>';
-  }
-
-  var ul1 = '<ul><li><strong>免疫力：</strong>睡眠不足会导致免疫力下降30%以上，更容易生病</li><li><strong>体重管理：</strong>睡眠不足会影响瘦素分泌，增加食欲，导致体重增加</li><li><strong>心血管：</strong>长期睡眠不足是高血压、心脏病的重要危险因素</li><li><strong>大脑健康：</strong>睡眠是大脑清理代谢废物的关键时期，长期缺觉增加老年痴呆风险</li></ul>';
-
-  document.getElementById('app').innerHTML =
-    '<div class="result-header"><div class="result-score">' + pct + '</div><div style="font-size:14px;color:#a0c4d8;">睡眠健康评分（满分100）</div><div class="result-grade" style="color:' + gradeColor + '">' + grade + '</div><div class="result-type">' + sleepType + '睡眠</div></div>' +
-    '<div class="result-section"><h3>📊 评估结果</h3><p>' + gradeDesc + '</p><div class="highlight-box"><p>您的睡眠类型：<strong style="color:#7ec8e3">' + sleepType + '睡眠</strong></p><p>综合评分：' + pct + ' 分（' + totalScore + '/' + maxScore + '）</p></div></div>' +
-    '<div class="result-section"><h3>💡 个性化改善建议</h3>' + tipsHtml + '</div>' +
-    '<div class="result-section"><h3>🌿 睡眠与健康的关系</h3><p>现代医学研究表明：</p>' + ul1 + '<div class="highlight-box" style="margin-top:12px;"><p>💡 <strong>温馨提示：</strong>睡眠问题往往是身体发出的健康预警信号，长期忽视可能导致更严重的健康问题。做好健康管理，从改善睡眠开始。</p></div></div>' +
-    '<div class="result-section"><h3>🛡️ 健康保障建议</h3><p>睡眠质量差往往是身体健康状况的"晴雨表"。当身体出现问题时，睡眠往往是最先受到影响的。</p><p style="margin-top:10px;">如果您或家人存在长期睡眠问题，建议：</p><ul style="margin-top:8px;"><li>定期体检，关注血压、血糖、心脏健康</li><li>配置合适的医疗保险，应对可能的健康风险</li><li>规划长期护理保障，防范老年失能风险</li></ul></div>' +
-    '<div class="contact-box"><p class="contact-name">吕勇军【平安金融科技集团】</p><p style="margin:8px 0 4px;font-size:12px;color:#7ec8e3;">📱 扫码添加微信 · 获取一对一健康规划建议</p><img src="qrcode-wechat.jpg" alt="微信二维码"><p>专业提供：睡眠健康管理 · 医疗保险规划 · 财富保障方案</p></div>' +
-    '<button class="restart-btn" onclick="window.restart()">重新测评</button>';
-};
-
-window.restart = function() {
-  window.currentQ = 0;
-  window.answers = new Array(window.questions.length).fill(null);
-  window.multiAnswers = {};
-  window.render();
-};
-
+window.goRestart=function(){window.C=0;window.A=new Array(10).fill(null);window.M={};window.render();}
 window.render();
 </script>
 </body>
