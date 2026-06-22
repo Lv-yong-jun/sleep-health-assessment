@@ -51,7 +51,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 .result-type { display: inline-block; padding: 6px 20px; background: rgba(126,200,227,0.15); border-radius: 20px; font-size: 14px; color: #7ec8e3; margin-top: 10px; }
 
 .result-section { background: rgba(30,58,95,0.6); border-radius: 16px; padding: 20px; margin-bottom: 16px; border: 1px solid rgba(126,200,227,0.15); }
-.result-section h3 { font-size: 16px; color: #7ec8e3; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.result-section h3 { font-size: 16px; color: #7ec8e3; margin-bottom: 12px; }
 .result-section p, .result-section li { font-size: 14px; color: #c8dce8; line-height: 1.8; }
 .result-section ul { padding-left: 20px; }
 
@@ -82,7 +82,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 <div class="container" id="app"></div>
 
 <script>
-const questions = [
+window.questions = [
   {
     q: "近一个月内，您通常几点上床睡觉？",
     opts: [
@@ -141,30 +141,12 @@ const questions = [
     q: "入睡困难的主要原因是什么？（可多选）",
     multi: true,
     opts: [
-      { text: "思虑过多，脑子停不下来", score: 0, tag: "焦虑型" },
-      { text: "周围环境吵闹或光线太亮", score: 0, tag: "环境型" },
-      { text: "身体不适（疼痛、呼吸不畅等）", score: 0, tag: "身体型" },
-      { text: "睡前玩手机/刷视频", score: 0, tag: "习惯型" },
-      { text: "没有明显原因，就是睡不着", score: 0, tag: "不明型" },
-      { text: "睡眠很好，没有入睡困难", score: 5, tag: "健康型" }
-    ]
-  },
-  {
-    q: "您是否有午睡的习惯？午睡后感觉如何？",
-    opts: [
-      { text: "有午睡，醒来精神很好", score: 4 },
-      { text: "有午睡，但醒来更困", score: 2 },
-      { text: "不午睡，不影响下午状态", score: 3 },
-      { text: "不午睡，下午很困但强撑", score: 1 }
-    ]
-  },
-  {
-    q: "您是否使用药物或酒精帮助入睡？",
-    opts: [
-      { text: "从不", score: 5 },
-      { text: "偶尔喝酒助眠", score: 2 },
-      { text: "偶尔服用安眠药", score: 1 },
-      { text: "经常依赖药物/酒精入睡", score: 0 }
+      { text: "思虑过多，脑子停不下来", tag: "焦虑型" },
+      { text: "周围环境吵闹或光线太亮", tag: "环境型" },
+      { text: "身体不适（疼痛、呼吸不畅等）", tag: "身体型" },
+      { text: "睡前玩手机/刷视频", tag: "习惯型" },
+      { text: "没有明显原因，就是睡不着", tag: "不明型" },
+      { text: "睡眠很好，没有入睡困难", tag: "健康型" }
     ]
   },
   {
@@ -175,123 +157,120 @@ const questions = [
       { text: "经常因睡不好而焦虑/抑郁", score: 1 },
       { text: "长期睡眠差，情绪严重受影响", score: 0 }
     ]
+  },
+  {
+    q: "您是否打鼾或有呼吸暂停现象？",
+    opts: [
+      { text: "从不打鼾，呼吸顺畅", score: 5 },
+      { text: "偶尔打鼾，不影响睡眠", score: 3 },
+      { text: "经常打鼾，伴侣反映有呼吸暂停", score: 1 },
+      { text: "严重打鼾，白天极度困倦", score: 0 }
+    ]
+  },
+  {
+    q: "您对目前的睡眠质量是否满意？",
+    opts: [
+      { text: "非常满意，睡眠质量很好", score: 5 },
+      { text: "比较满意，偶尔不好", score: 3 },
+      { text: "不太满意，经常睡不好", score: 1 },
+      { text: "非常不满意，严重影响生活", score: 0 }
+    ]
   }
 ];
 
-let currentQ = 0;
-let answers = new Array(questions.length).fill(null);
-let multiAnswers = {};
+window.currentQ = 0;
+window.answers = new Array(window.questions.length).fill(null);
+window.multiAnswers = {};
 
-function render() {
-  const app = document.getElementById('app');
-  const pct = ((currentQ) / questions.length * 100).toFixed(0);
+window.render = function() {
+  var app = document.getElementById('app');
+  if (!app) return;
+  var pct = (window.currentQ / window.questions.length * 100).toFixed(0);
   document.getElementById('progressFill').style.width = pct + '%';
 
-  if (currentQ === 0) {
-    app.innerHTML = `
-      <div class="hero">
-        <div class="hero-icon">🌙</div>
-        <h2>睡眠质量健康测评</h2>
-        <p>10 道科学睡眠问题<br>精准评估您的睡眠质量<br>获取个性化改善方案</p>
-        <div style="margin:20px 0;font-size:13px;color:#7ec8e3;">
-          ⏱ 约 2 分钟 &nbsp;|&nbsp; 📊 科学评分 &nbsp;|&nbsp; 💡 个性建议
-        </div>
-        <button class="start-btn" onclick="start()">开始测评</button>
-      </div>`;
+  if (window.currentQ === 0) {
+    app.innerHTML = '<div class="hero"><div class="hero-icon">🌙</div><h2>睡眠质量健康测评</h2><p class="hero-desc">10 道科学睡眠问题<br>精准评估您的睡眠质量<br>获取个性化改善方案</p><div style="margin:20px 0;font-size:13px;color:#7ec8e3;">⏱ 约 2 分钟 &nbsp;|&nbsp; 📊 科学评分 &nbsp;|&nbsp; 💡 个性建议</div><button class="start-btn" onclick="window.start()">开始测评</button></div>';
     return;
   }
 
-  if (currentQ > questions.length) {
-    showResult();
+  if (window.currentQ > window.questions.length) {
+    window.showResult();
     return;
   }
 
-  const q = questions[currentQ - 1];
-  const isMulti = q.multi;
-  const val = isMulti ? (multiAnswers[currentQ - 1] || []) : answers[currentQ - 1];
-  const navPrev = currentQ > 1;
-  const navNext = isMulti ? (val.length > 0) : (val !== null);
+  var q = window.questions[window.currentQ - 1];
+  var isMulti = !!q.multi;
+  var val = isMulti ? (window.multiAnswers[window.currentQ - 1] || []) : window.answers[window.currentQ - 1];
+  var navPrev = window.currentQ > 1;
+  var navNext = isMulti ? (val.length > 0) : (val !== null);
 
-  let optionsHtml = q.opts.map((opt, i) => {
+  var optionsHtml = q.opts.map(function(opt, i) {
     if (isMulti) {
-      const checked = val.includes(i);
-      return `<div class="option ${checked ? 'selected' : ''}" onclick="toggleMulti(${currentQ - 1}, ${i})">
-        <input type="checkbox" ${checked ? 'checked' : ''}>
-        <span class="option-label">${opt.text}</span>
-      </div>`;
+      var checked = val.indexOf(i) >= 0;
+      return '<div class="option ' + (checked ? 'selected' : '') + '" onclick="window.toggleMulti(' + (window.currentQ - 1) + ',' + i + ')"><input type="checkbox" ' + (checked ? 'checked' : '') + '><span class="option-label">' + opt.text + '</span></div>';
     } else {
-      return `<div class="option ${val === i ? 'selected' : ''}" onclick="selectOpt(${currentQ - 1}, ${i})">
-        <input type="radio" name="q${currentQ - 1}" ${val === i ? 'checked' : ''}>
-        <span class="option-label">${opt.text}</span>
-      </div>`;
+      return '<div class="option ' + (val === i ? 'selected' : '') + '" onclick="window.selectOpt(' + (window.currentQ - 1) + ',' + i + ')"><input type="radio" name="q' + (window.currentQ - 1) + '" ' + (val === i ? 'checked' : '') + '><span class="option-label">' + opt.text + '</span></div>';
     }
   }).join('');
 
-  app.innerHTML = `
-    <div class="question-card">
-      <div class="question-num">第 ${currentQ} / ${questions.length} 题${isMulti ? '（多选）' : ''}</div>
-      <div class="question-text">${q.q}</div>
-      ${optionsHtml}
-    </div>
-    <div class="nav">
-      ${navPrev ? `<button class="nav-btn btn-prev" onclick="prevQ()">上一题</button>` : '<div></div>'}
-      <button class="nav-btn btn-next" onclick="nextQ()" ${navNext ? '' : 'disabled'}>${currentQ === questions.length ? '查看结果' : '下一题'}</button>
-    </div>`;
-}
+  var prevHtml = navPrev ? '<button class="nav-btn btn-prev" onclick="window.prevQ()">上一题</button>' : '<div></div>';
+  var nextText = window.currentQ === window.questions.length ? '查看结果' : '下一题';
 
-function selectOpt(qi, oi) {
-  answers[qi] = oi;
-  render();
-}
+  app.innerHTML = '<div class="question-card"><div class="question-num">第 ' + window.currentQ + ' / ' + window.questions.length + ' 题' + (isMulti ? '（多选）' : '') + '</div><div class="question-text">' + q.q + '</div>' + optionsHtml + '</div><div class="nav">' + prevHtml + '<button class="nav-btn btn-next" onclick="window.nextQ()" ' + (navNext ? '' : 'disabled') + '>' + nextText + '</button></div>';
+};
 
-function toggleMulti(qi, oi) {
-  if (!multiAnswers[qi]) multiAnswers[qi] = [];
-  const arr = multiAnswers[qi];
-  const idx = arr.indexOf(oi);
+window.selectOpt = function(qi, oi) {
+  window.answers[qi] = oi;
+  window.render();
+};
+
+window.toggleMulti = function(qi, oi) {
+  if (!window.multiAnswers[qi]) window.multiAnswers[qi] = [];
+  var arr = window.multiAnswers[qi];
+  var idx = arr.indexOf(oi);
   if (idx >= 0) arr.splice(idx, 1); else arr.push(oi);
-  render();
-}
+  window.render();
+};
 
-function nextQ() {
-  if (currentQ < questions.length) { currentQ++; render(); }
-  else showResult();
-}
+window.nextQ = function() {
+  if (window.currentQ < window.questions.length) { window.currentQ++; window.render(); }
+  else window.showResult();
+};
 
-function prevQ() { if (currentQ > 1) { currentQ--; render(); } }
+window.prevQ = function() { if (window.currentQ > 1) { window.currentQ--; window.render(); } };
 
-function start() { currentQ = 1; render(); }
+window.start = function() { window.currentQ = 1; window.render(); };
 
-function calcScore() {
-  let score = 0;
-  for (let i = 0; i < questions.length; i++) {
-    if (questions[i].multi) {
-      const ma = multiAnswers[i] || [];
-      if (ma.includes(5)) score += 5; // 睡眠很好
-      else if (ma.length > 0 && !ma.includes(5)) score += 0;
+window.calcScore = function() {
+  var score = 0;
+  for (var i = 0; i < window.questions.length; i++) {
+    if (window.questions[i].multi) {
+      var ma = window.multiAnswers[i] || [];
+      if (ma.length > 0 && ma.indexOf(5) >= 0) score += 5;
     } else {
-      if (answers[i] !== null) score += questions[i].opts[answers[i]].score;
+      if (window.answers[i] !== null) score += window.questions[i].opts[window.answers[i]].score;
     }
   }
   return score;
-}
+};
 
-function getSleepType() {
-  const q6 = multiAnswers[6] || [];
-  if (q6.includes(5)) return '健康型';
-  if (q6.includes(0)) return '焦虑型';
-  if (q6.includes(1)) return '环境型';
-  if (q6.includes(2)) return '身体型';
-  if (q6.includes(3)) return '习惯型';
+window.getSleepType = function() {
+  var q6 = window.multiAnswers[6] || [];
+  if (q6.indexOf(5) >= 0) return '健康型';
+  if (q6.indexOf(0) >= 0) return '焦虑型';
+  if (q6.indexOf(1) >= 0) return '环境型';
+  if (q6.indexOf(2) >= 0) return '身体型';
+  if (q6.indexOf(3) >= 0) return '习惯型';
   return '综合型';
-}
+};
 
-function showResult() {
-  const totalScore = calcScore();
-  const maxScore = 45;
-  const pct = Math.round(totalScore / maxScore * 100);
-  const sleepType = getSleepType();
+window.showResult = function() {
+  var totalScore = window.calcScore();
+  var maxScore = 45;
+  var pct = Math.round(totalScore / maxScore * 100);
+  var sleepType = window.getSleepType();
 
-  let grade, gradeColor, gradeDesc;
+  var grade, gradeColor, gradeDesc;
   if (pct >= 80) {
     grade = '优质睡眠'; gradeColor = '#4ade80';
     gradeDesc = '您的睡眠质量非常好，身体恢复充分，请继续保持良好的睡眠习惯。';
@@ -306,7 +285,7 @@ function showResult() {
     gradeDesc = '您的睡眠质量较差，可能存在睡眠障碍，建议咨询专业医生。';
   }
 
-  const tips = {
+  var tips = {
     '焦虑型': [
       { title: '🧠 睡前放松训练', desc: '睡前1小时做深呼吸、冥想或渐进式肌肉放松，帮助大脑从兴奋状态切换到休息模式。' },
       { title: '📓 清空大脑', desc: '睡前把明天要做的事写在纸上，告诉大脑"已经记下了"，减少睡前思维反刍。' }
@@ -333,80 +312,35 @@ function showResult() {
     ]
   };
 
-  const typeTips = tips[sleepType] || tips['综合型'];
+  var typeTips = tips[sleepType] || tips['综合型'];
 
   document.getElementById('progressFill').style.width = '100%';
 
-  document.getElementById('app').innerHTML = `
-    <div class="result-header">
-      <div class="result-score">${pct}</div>
-      <div style="font-size:14px;color:#a0c4d8;">睡眠健康评分（满分100）</div>
-      <div class="result-grade" style="color:${gradeColor}">${grade}</div>
-      <div class="result-type">${sleepType}睡眠</div>
-    </div>
+  var tipsHtml = '';
+  for (var t = 0; t < typeTips.length; t++) {
+    tipsHtml += '<div class="tip-card"><h4>' + typeTips[t].title + '</h4><p>' + typeTips[t].desc + '</p></div>';
+  }
 
-    <div class="result-section">
-      <h3>📊 评估结果</h3>
-      <p>${gradeDesc}</p>
-      <div class="highlight-box">
-        <p>您的睡眠类型：<strong style="color:#7ec8e3">${sleepType}睡眠</strong></p>
-        <p>综合评分：${pct} 分（${totalScore}/${maxScore}）</p>
-      </div>
-    </div>
+  var ul1 = '<ul><li><strong>免疫力：</strong>睡眠不足会导致免疫力下降30%以上，更容易生病</li><li><strong>体重管理：</strong>睡眠不足会影响瘦素分泌，增加食欲，导致体重增加</li><li><strong>心血管：</strong>长期睡眠不足是高血压、心脏病的重要危险因素</li><li><strong>大脑健康：</strong>睡眠是大脑清理代谢废物的关键时期，长期缺觉增加老年痴呆风险</li></ul>';
 
-    <div class="result-section">
-      <h3>💡 个性化改善建议</h3>
-      ${typeTips.map(t => `
-        <div class="tip-card">
-          <h4>${t.title}</h4>
-          <p>${t.desc}</p>
-        </div>`).join('')}
-    </div>
+  document.getElementById('app').innerHTML =
+    '<div class="result-header"><div class="result-score">' + pct + '</div><div style="font-size:14px;color:#a0c4d8;">睡眠健康评分（满分100）</div><div class="result-grade" style="color:' + gradeColor + '">' + grade + '</div><div class="result-type">' + sleepType + '睡眠</div></div>' +
+    '<div class="result-section"><h3>📊 评估结果</h3><p>' + gradeDesc + '</p><div class="highlight-box"><p>您的睡眠类型：<strong style="color:#7ec8e3">' + sleepType + '睡眠</strong></p><p>综合评分：' + pct + ' 分（' + totalScore + '/' + maxScore + '）</p></div></div>' +
+    '<div class="result-section"><h3>💡 个性化改善建议</h3>' + tipsHtml + '</div>' +
+    '<div class="result-section"><h3>🌿 睡眠与健康的关系</h3><p>现代医学研究表明：</p>' + ul1 + '<div class="highlight-box" style="margin-top:12px;"><p>💡 <strong>温馨提示：</strong>睡眠问题往往是身体发出的健康预警信号，长期忽视可能导致更严重的健康问题。做好健康管理，从改善睡眠开始。</p></div></div>' +
+    '<div class="result-section"><h3>🛡️ 健康保障建议</h3><p>睡眠质量差往往是身体健康状况的"晴雨表"。当身体出现问题时，睡眠往往是最先受到影响的。</p><p style="margin-top:10px;">如果您或家人存在长期睡眠问题，建议：</p><ul style="margin-top:8px;"><li>定期体检，关注血压、血糖、心脏健康</li><li>配置合适的医疗保险，应对可能的健康风险</li><li>规划长期护理保障，防范老年失能风险</li></ul></div>' +
+    '<div class="contact-box"><p class="contact-name">吕勇军【平安金融科技集团】</p><p style="margin:8px 0 4px;font-size:12px;color:#7ec8e3;">📱 扫码添加微信 · 获取一对一健康规划建议</p><img src="qrcode-wechat.jpg" alt="微信二维码"><p>专业提供：睡眠健康管理 · 医疗保险规划 · 财富保障方案</p></div>' +
+    '<button class="restart-btn" onclick="window.restart()">重新测评</button>';
+};
 
-    <div class="result-section">
-      <h3>🌿 睡眠与健康的关系</h3>
-      <p>现代医学研究表明：</p>
-      <ul>
-        <li><strong>免疫力：</strong>睡眠不足会导致免疫力下降30%以上，更容易生病</li>
-        <li><strong>体重管理：</strong>睡眠不足会影响瘦素分泌，增加食欲，导致体重增加</li>
-        <li><strong>心血管：</strong>长期睡眠不足是高血压、心脏病的重要危险因素</li>
-        <li><strong>大脑健康：</strong>睡眠是大脑清理代谢废物的关键时期，长期缺觉增加老年痴呆风险</li>
-      </ul>
-      <div class="highlight-box" style="margin-top:12px;">
-        <p>💡 <strong>温馨提示：</strong>睡眠问题往往是身体发出的健康预警信号，长期忽视可能导致更严重的健康问题。做好健康管理，从改善睡眠开始。</p>
-      </div>
-    </div>
+window.restart = function() {
+  window.currentQ = 0;
+  window.answers = new Array(window.questions.length).fill(null);
+  window.multiAnswers = {};
+  window.render();
+};
 
-    <div class="result-section">
-      <h3>🛡️ 健康保障建议</h3>
-      <p>睡眠质量差往往是身体健康状况的"晴雨表"。当身体出现问题时，睡眠往往是最先受到影响的。</p>
-      <p style="margin-top:10px;">如果您或家人存在长期睡眠问题，建议：</p>
-      <ul style="margin-top:8px;">
-        <li>定期体检，关注血压、血糖、心脏健康</li>
-        <li>配置合适的医疗保险，应对可能的健康风险</li>
-        <li>规划长期护理保障，防范老年失能风险</li>
-      </ul>
-    </div>
-
-    <div class="contact-box">
-      <p class="contact-name">吕勇军【平安金融科技集团】</p>
-      <p style="margin:8px 0 4px;font-size:12px;color:#7ec8e3;">📱 扫码添加微信 · 获取一对一健康规划建议</p>
-      <img src="qrcode-wechat.jpg" alt="微信二维码">
-      <p>专业提供：睡眠健康管理 · 医疗保险规划 · 财富保障方案</p>
-    </div>
-
-    <button class="restart-btn" onclick="restart()">重新测评</button>
-  `;
-}
-
-function restart() {
-  currentQ = 0;
-  answers = new Array(questions.length).fill(null);
-  multiAnswers = {};
-  render();
-}
-
-render();
+window.render();
 </script>
 </body>
 </html>
